@@ -44,3 +44,31 @@ SELECT sales_channel, ROUND(AVG(total_amount), 2) AS avg_order_value
 FROM sales
 GROUP BY sales_channel
 ORDER BY avg_order_value DESC;
+-- Əlaqəli cədvəl: satış kanalları
+CREATE TABLE IF NOT EXISTS sales_channels (
+    channel_id SERIAL PRIMARY KEY,
+    sales_channel VARCHAR(100) UNIQUE NOT NULL,
+    channel_group VARCHAR(50) NOT NULL
+);
+
+-- sales cədvəlini sales_channels ilə bağlamaq (FOREIGN KEY)
+ALTER TABLE sales
+    ADD COLUMN IF NOT EXISTS channel_id INTEGER,
+    ADD CONSTRAINT fk_sales_channel
+        FOREIGN KEY (channel_id) REFERENCES sales_channels(channel_id);
+
+-- JOIN + GROUP BY + HAVING analitik sorğusu
+SELECT
+    sc.channel_group,
+    sc.sales_channel,
+    COUNT(s.order_id) AS order_count,
+    ROUND(SUM(s.total_amount), 2) AS total_revenue,
+    ROUND(AVG(s.total_amount), 2) AS avg_order_value
+FROM sales s
+INNER JOIN sales_channels sc
+    ON s.channel_id = sc.channel_id
+GROUP BY
+    sc.channel_group,
+    sc.sales_channel
+HAVING COUNT(s.order_id) >= 100
+ORDER BY total_revenue DESC;
