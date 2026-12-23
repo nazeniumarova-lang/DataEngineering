@@ -54,3 +54,6 @@ git add README.md
 git commit -m "README merge conflict həll edildi"
 ```
 Qeyd: konflikt yalnız eyni faylın eyni hissəsi fərqli dəyişdirildikdə yaranır. Bu, təlim məqsədli nümayişdir.
+
+## Təqdimat qeydi
+Müdafiə zamanı commit tarixçəsi və branch qrafiki nümayiş etdirilə bilər.
