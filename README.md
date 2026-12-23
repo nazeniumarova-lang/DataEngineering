@@ -39,4 +39,4 @@ Layihə tarixçəsində 15 commit üçün nümunə plan `docs/git_workflow.md` f
 - `requirements.txt` — asılılıqlar
 
 ## Layihə statusu
-Dataset, emal kodu, SQL və hesabat daxil edilmişdir.
+Əsas branch-də pipeline və SQL mərhələləri tamamlandı.
