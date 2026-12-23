@@ -37,3 +37,6 @@ Layihə tarixçəsində 15 commit üçün nümunə plan `docs/git_workflow.md` f
 - `reports/` — qrafiklər və nəticələr
 - `docs/` — Git iş axını
 - `requirements.txt` — asılılıqlar
+
+## Layihə statusu
+Dataset, emal kodu, SQL və hesabat daxil edilmişdir.
